@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Teachers')
+@section('content')
+<div class="d-flex justify-content-between mb-4"><div><h3 class="fw-bold mb-0">Teachers</h3><small class="text-muted">Manage teaching staff</small></div><a href="{{route('teachers.create')}}" class="btn btn-primary">Add Teacher</a></div>
+<div class="card"><div class="card-body"><form class="mb-3"><input name="search" value="{{request('search')}}" class="form-control" placeholder="Search teachers"></form><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Teacher</th><th>ID</th><th>Specialization</th><th>Status</th><th></th></tr></thead><tbody>@forelse($teachers as $teacher)<tr><td><div class="fw-semibold">{{$teacher->name}}</div><small class="text-muted">{{$teacher->email}}</small></td><td>{{$teacher->teacher_id}}</td><td>{{$teacher->specialization??'-'}}</td><td>{{$teacher->status}}</td><td class="text-end"><a href="{{route('teachers.edit',$teacher)}}" class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></a></td></tr>@empty<tr><td colspan="5" class="text-center py-5 text-muted">No teachers found</td></tr>@endforelse</tbody></table></div>{{$teachers->links()}}</div></div>
+@endsection

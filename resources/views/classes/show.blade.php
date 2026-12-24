@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title',$class->name)
+@section('content')
+<div class="d-flex justify-content-between mb-4"><h3 class="fw-bold">{{$class->name}}</h3><div><a href="{{route('classes.edit',$class)}}" class="btn btn-primary">Edit</a><a href="{{route('classes.index')}}" class="btn btn-light">Back</a></div></div>
+<div class="row g-3"><div class="col-lg-4"><div class="card p-4"><h5>Class Information</h5><hr><div class="mb-3"><small class="text-muted">Code</small><div>{{$class->code}}</div></div><div class="mb-3"><small class="text-muted">Room</small><div>{{$class->room_number??'-'}}</div></div><div class="mb-3"><small class="text-muted">Capacity</small><div>{{$class->capacity}}</div></div><div><small class="text-muted">Class Teacher</small><div>{{$class->teacher?->name??'-'}}</div></div></div></div><div class="col-lg-8"><div class="card p-4"><h5>Students</h5><div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>ID</th><th>Status</th></tr></thead><tbody>@forelse($class->students as $student)<tr><td>{{$student->full_name}}</td><td>{{$student->student_id}}</td><td>{{$student->status}}</td></tr>@empty<tr><td colspan="3" class="text-center text-muted py-4">No students enrolled</td></tr>@endforelse</tbody></table></div></div></div></div>
+@endsection
