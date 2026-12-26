@@ -12,14 +12,14 @@ class RoleMiddleware
     {
         $user = $request->user();
 
-        if (!$user || !$user->is_active) {
+        if (! $user || ! $user->is_active) {
             auth()->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             abort(403, 'This account is inactive.');
         }
 
-        if (!in_array($user->role, $roles, true)) {
+        if (! in_array($user->role, $roles, true)) {
             abort(403, 'You do not have permission to access this resource.');
         }
 

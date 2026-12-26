@@ -19,12 +19,12 @@ class ExampleTest extends TestCase
 
     public function test_login_page_is_public(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Sign in to your account');
+        $this->get('/login')->assertOk()->assertSee('ចូលគណនីរបស់អ្នក');
     }
 
     public function test_forgot_password_page_is_public(): void
     {
-        $this->get('/forgot-password')->assertOk()->assertSee('Forgot password');
+        $this->get('/forgot-password')->assertOk()->assertSee('ភ្លេចពាក្យសម្ងាត់');
     }
 
     public function test_private_module_redirects_guests(): void

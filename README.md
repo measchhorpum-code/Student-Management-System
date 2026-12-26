@@ -11,19 +11,26 @@ A professional school administration application built with Laravel 13, PHP 8.3+
 - Examinations
 - Fee balances and payment transactions
 - Dashboard statistics and reports
+- Khmer and English interface with a remembered language preference
+
+The interface defaults to Khmer (`km`). Use the language selector in the navigation to switch to English (`en`); the selection is remembered in the session and a one-year cookie. Khmer pages and printable reports use Noto Sans Khmer with Inter for English text. CSV report labels and values are localized and include a UTF-8 BOM for spreadsheet compatibility.
 
 ## WAMP setup
 
 ```powershell
 cd D:\wamp64\www\student-management-system
 composer install
+npm ci
 copy .env.example .env
 php artisan key:generate
 # Set SEED_ADMIN_PASSWORD in .env to a long random secret
-php artisan migrate:fresh --seed
+php artisan migrate --seed
+npm run build
 php artisan storage:link
 php artisan serve
 ```
+
+Run the seed command only for a new, empty database. For an existing installation, use `php artisan migrate`; `migrate:fresh` deletes all application data.
 
 For MySQL, create `student_management` in phpMyAdmin and configure `.env`:
 
@@ -35,6 +42,8 @@ DB_DATABASE=student_management
 DB_USERNAME=root
 DB_PASSWORD=
 ```
+
+For production, set `APP_ENV=production` and `APP_DEBUG=false` in the deployment environment. Keep `.env` out of version control.
 
 Set `SEED_ADMIN_PASSWORD` before running seeders. This value becomes the initial super-admin password and must not be committed.
 
@@ -53,8 +62,11 @@ Seeded login:
 php artisan view:cache
 php artisan route:list
 php artisan test
+composer validate --no-check-publish
 composer audit
 vendor\bin\pint --test
+npm audit
+npm run build
 ```
 
 ## GitHub deployment

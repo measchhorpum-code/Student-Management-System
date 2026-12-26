@@ -29,6 +29,25 @@ class SecurityAndAuthorizationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_active_user_can_log_in_with_their_password(): void
+    {
+        $user = User::create([
+            'name' => 'Active User',
+            'email' => 'active@example.test',
+            'password' => 'correct-password',
+            'role' => 'staff',
+            'is_active' => true,
+        ]);
+
+        $this->post('/login', [
+            'email' => 'active@example.test',
+            'password' => 'correct-password',
+        ])->assertRedirect('/dashboard');
+
+        $this->assertAuthenticatedAs($user);
+        $this->get('/dashboard')->assertOk();
+    }
+
     public function test_staff_cannot_access_user_settings(): void
     {
         $staff = User::create([
